@@ -1,7 +1,6 @@
-package HelperFiles;
-
 import java.util.ArrayList;
 import java.util.List;
+import HelperFiles.*;
 
 public class P144_Binary_Tree_Preorder_Traversal {
     public List<Integer> preorderTraversal(TreeNode root) {

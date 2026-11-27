@@ -1,7 +1,7 @@
 import HelperFiles.QueueObj;
-import HelperFiles.StackObj;
 
 public class P239_Sliding_Window_Maximum {
+
     public static int[] maxSlidingWindow(int[] nums, int k) {
         int[] maximums = new int[nums.length - k + 1];
 
