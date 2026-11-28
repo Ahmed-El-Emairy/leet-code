@@ -1,5 +1,3 @@
-import java.util.List;
-
 import HelperFiles.ListNode;
 
 public class P24_Swap_Nodes_in_Pairs {
