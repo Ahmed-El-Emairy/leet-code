@@ -2,21 +2,21 @@ import HelperFiles.ListNode;
 
 public class P83_Remove_Duplicates_from_Sorted_List {
     public ListNode deleteDuplicates(ListNode head) {
-        ListNode temp = head;
-        ListNode originalNode = head;
+        ListNode dummy = new ListNode(0, head);
+        ListNode prev = dummy;
 
-        if (temp == null || temp.next == null)
-            return head;
-
-        while (temp.next != null) {
-            if (temp.next.val != temp.val) {
-                originalNode.next = temp.next;
-                originalNode = originalNode.next;
+        while (head != null) {
+            if (head.next != null && head.val == head.next.val) {
+                while (head.next != null && head.val == head.next.val) {
+                    head = head.next;
+                }
+                prev.next = head.next;
+            } else {
+                prev = prev.next;
             }
-            temp = temp.next;
+            head = head.next;
         }
-        originalNode.next = null;
 
-        return head;
+        return dummy.next;
     }
 }
