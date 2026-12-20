@@ -1,28 +1,24 @@
-import HelperFiles.QueueObj;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 public class P239_Sliding_Window_Maximum {
 
     public static int[] maxSlidingWindow(int[] nums, int k) {
         int[] maximums = new int[nums.length - k + 1];
-
-        QueueObj queue = new QueueObj(nums.length);
+        Deque<Integer> window = new ArrayDeque<>();
 
         for (int i = 0; i < nums.length; i++) {
-            queue.enqueue(nums[i]);
-        }
+            if (!window.isEmpty() && window.peekFirst() <= i - k)
+                window.pollFirst();
 
-        for (int i = 0; i < maximums.length; i++) {
-            int max = (int) queue.dequeue();
-            for (int j = 0; j < k - 1; j++) {
-                int element = (int) queue.dequeue();
-                max = Math.max(max, element);
-                queue.enqueue(element);
-            }
-            maximums[i] = max;
-            for (int j = 0; j < nums.length - k - i; j++)
-                queue.enqueue(queue.dequeue());
-        }
+            while (!window.isEmpty() && nums[window.peekLast()] <= nums[i])
+                window.pollLast();
 
+            window.offerLast(i);
+
+            if (i >= k - 1)
+                maximums[i - k + 1] = nums[window.peekFirst()];
+        }
         return maximums;
     }
 }
