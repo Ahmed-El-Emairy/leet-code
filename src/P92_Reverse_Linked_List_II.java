@@ -1,5 +1,3 @@
-import java.util.List;
-
 import HelperFiles.ListNode;
 
 public class P92_Reverse_Linked_List_II {
